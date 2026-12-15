@@ -34,3 +34,5 @@ engine = create_engine("postgresql+psycopg2://energie:energie@localhost:5432/ene
 # on remplace la table "consommation" si elle existe déjà, sinon on la crée
 out.to_sql("consommation", engine, if_exists="replace", index=False)
 print(f"{len(out)} lignes chargées, de {out['horodatage'].min()} à {out['horodatage'].max()}")
+
+#après chargement on observe 12 lignes manquantes par rapport aux données éco2mix csv. Nous allons étudier cela dans le fichier sql
